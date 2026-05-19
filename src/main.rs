@@ -123,20 +123,32 @@ impl Executor {
 fn main() {
     let (executor, spawner) = new_executor_and_spawner();
 
-    // Spawn a task to print before and after waiting on a timer.
+    // Spawn task 1
     spawner.spawn(async {
-        println!("Josiah's Komputer: howdy!");
-        // Wait for our timer future to complete after two seconds.
+        println!("Josiah's Komputer: howdy1!");
         TimerFuture::new(Duration::new(2, 0)).await;
-        println!("Josiah's Komputer: done!");
+        println!("Josiah's Komputer: done1!");
     });
 
-    // Jalankan baris ini tepat setelah melakukan spawn tugas asinkron
+    // Spawn task 2
+    spawner.spawn(async {
+        println!("Josiah's Komputer: howdy2!");
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Josiah's Komputer: done2!");
+    });
+
+    // Spawn task 3
+    spawner.spawn(async {
+        println!("Josiah's Komputer: howdy3!");
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Josiah's Komputer: done3!");
+    });
+
     println!("Josiah's Komputer: hey hey");
-    
+
     // Drop the spawner so that our executor knows it is finished and won't
     // receive more incoming tasks to run.
-    drop(spawner);
+    // drop(spawner); 
 
     // Run the executor until the task queue is empty.
     executor.run();
