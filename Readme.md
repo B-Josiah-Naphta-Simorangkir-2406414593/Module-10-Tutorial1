@@ -1,7 +1,7 @@
 ## Experiment 1.2: Understanding how it works
 
 ### Analisis Output Terminal
-![Screen Capture](image/Screenshot 2026-05-19 at 19.43.12.png)
+![Screen Capture](image/Screenshot%202026-05-19%20at%2019.43.12.png)
 Berdasarkan hasil eksekusi program, teks `"hey hey"` dicetak terlebih dahulu sebelum `"howdy!"` dan `"done!"`, meskipun secara urutan baris kode perintah `println!("... hey hey")` ditulis setelah blok `spawner.spawn(...)`.
 
 ### Mengapa Hasilnya Demikian?
@@ -17,12 +17,12 @@ Berdasarkan hasil eksekusi program, teks `"hey hey"` dicetak terlebih dahulu seb
    ## Experiment 1.3: Multiple Spawn and removing drop
 
 ### Skenario 1: Multiple Spawn
-![Screen Capture](image/Screenshot 2026-05-19 at 19.52.01.png)
+![Screen Capture](image/Screenshot%202026-05-19%20at%2019.52.01.png)
 **Apa efek dari spawning berkali-kali?**
 Ketika kita melakukan *spawn* tiga tugas berbeda, *executor* akan menjalankan ketiganya secara asinkron (berbarengan). Alih-alih menunggu tugas 1 selesai total (tunggu 2 detik) baru lanjut tugas 2, *executor* akan memulai tugas 1, lalu saat tugas 1 sedang "menunggu" (*sleeping* selama 2 detik dan mengembalikan `Poll::Pending`), *executor* langsung berpindah mengeksekusi tugas 2, dan seterusnya. Hasilnya, ketiga teks "howdy" tercetak secara langsung, dan setelah jeda 2 detik berlalu untuk ketiganya, teks "done" juga tercetak hampir bersamaan.
 
 ### Skenario 2: Removing `drop(spawner)`
-![Screen Capture](image/Screenshot 2026-05-19 at 19.52.55.png)
+![Screen Capture](image/Screenshot%202026-05-19%20at%2019.52.55.png)
 **Apa fungsi spawner, executor, dan drop? Bagaimana korelasinya?**
 * **Spawner:** Bertugas sebagai pengirim (*sender*). Analogi sederhananya, *Spawner* ini seperti kasir yang menerima pesanan pelanggan dan memasukkannya ke dalam sistem antrian pesanan.
 * **Executor:** Bertugas sebagai penerima (*receiver*) dan pengeksekusi. Ini seperti koki di dapur yang mengambil pesanan dari sistem antrian lalu memasaknya.
